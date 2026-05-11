@@ -1,0 +1,250 @@
+:root{
+    /* Modo oscuro */
+    --bg-body: #121212;
+    --bg-section: #1e1e1e;
+    --bg-nav: #4da3ff;
+    --text-color: #f5f5f5;
+    --card-bg: #2a2a2a;
+    --card-text: #ffffff;
+    --bg-hamburguesa: #ffffff;
+}
+body.light{
+    --bg-body: #f4f7fb;
+    --bg-section: #6aaee6;
+    --bg-nav: #6ec1ff;
+    --text-color: #222222;
+    --card-bg: #ffffff;
+    --card-text: #222222;
+    --bg-hamburguesa: #222222;
+}
+#modo{
+    display: none;
+}
+
+.toggle-text{
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.2);
+    margin-left: 15px;
+}
+body{
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+header{
+    background: rgba(20, 80, 160, 0.35);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+header img{
+    max-height: 90px;
+    width: auto;
+}
+.diseno_a{
+    background-color: rgba(8, 38, 73, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+.nav-link-personalizado{
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.nav-link-personalizado:hover{
+    background-color: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+}
+.nav-link-personalizado:active{
+    transform: scale(0.96);
+}
+
+.hamburguesa {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburguesa span {
+    width: 25px;
+    height: 3px;
+    background: var(--bg-hamburguesa);
+    transition: 0.3s;
+}
+
+/* ANIMACIÓN HAMBURGUESA */
+.hamburguesa.activo span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburguesa.activo span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburguesa.activo span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+main{
+    margin-top: 120px;
+}
+h1, h2, h3{
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+p{
+    line-height: 1.8;
+    font-weight: 300;
+}
+section{
+    background-color: var(--bg-section);
+    color: var(--text-color);
+    transition: 0.3s;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.card{
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    transition: 0.3s;
+}
+
+.carousel-item{
+    height: 500px;
+}
+.carousel-item img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Validaciones del formulario*/
+.error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: -7px;
+    display: block;
+}
+
+.input-error {
+    border: 1px solid #ef4444 !important;
+}
+
+/* MENSAJE DE CONFIRMACIÓN DEL FORM */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.oculto {
+    display: none;
+}
+footer{
+    background: rgba(20, 80, 160, 0.35);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.footer-logo{
+    max-height: 90px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1024px) {
+
+}
+@media (max-width: 768px) {
+    header{
+        padding: 10px;
+    }
+
+    header img{
+        max-height: 60px;
+    }
+    #nav{
+        display: none;
+        position: absolute;
+        top: 100px;
+        right: 10px;
+        background-color: var(--bg-section);
+        padding: 15px;
+        border-radius: 10px;
+        width: 220px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    #nav nav ul,
+    #nav nav{
+        flex-direction: column;
+    }
+
+    #nav.activo{
+        display: block;
+    }
+
+    .hamburguesa{
+        display: flex;
+    }
+    main{
+        margin-top: 100px;
+    }
+    .carousel-item{
+        height: 300px;
+    }
+    footer{
+        text-align: center;
+    }
+
+    .footer-logo{
+        margin-bottom: 15px;
+    }
+}
+@media (max-width: 430px) {
+    .carousel-item{
+        height: 220px;
+    }
+    .toast{
+        width: 90%;
+        right: 5%;
+        bottom: 10px;
+    }
+    section{
+        padding: 20px !important;
+    }
+    p{
+        text-align: justify;
+        font-size: 14px;
+    }
+    form{
+        width: 100%;
+    }
+
+    .form-control{
+        font-size: 14px;
+    }
+}
